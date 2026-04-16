@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Price Calculator</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="hero">
+          <img
+            src="logo.png"
+            alt="Tutel System logo"
+            class="hero-logo"
+          />
+          <div class="hero-copy">
+            <h1>Cookie Price Calculator</h1>
+          </div>
+        </div>
+        <p class="intro">
+          Add each ingredient in grams, milliliters, or pieces, review the
+          recipe cost, and get a recommended selling price with a 10% profit
+          markup.
+        </p>
+
+        <form id="ingredient-form" class="ingredient-form" novalidate>
+          <div class="form-panel form-panel--name anim-panel">
+            <h2 class="form-section-header">Ingredient name</h2>
+            <div class="field">
+              <label for="ingredient-name" class="sr-only">Ingredient name</label>
+              <input
+                id="ingredient-name"
+                name="ingredientName"
+                type="text"
+                placeholder="Example: Flour"
+                maxlength="50"
+                required
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="form-panel anim-panel anim-panel--delay">
+            <fieldset class="unit-toggle">
+              <legend class="form-section-header">Ingredient type</legend>
+              <div class="unit-toggle-grid">
+                <label class="unit-toggle-option">
+                  <input
+                    type="radio"
+                    name="ingredientType"
+                    value="dry"
+                    checked
+                  />
+                  <span>
+                    <strong>Dry</strong>
+                    <small>Use grams</small>
+                  </span>
+                </label>
+                <label class="unit-toggle-option">
+                  <input type="radio" name="ingredientType" value="wet" />
+                  <span>
+                    <strong>Wet</strong>
+                    <small>Use ml</small>
+                  </span>
+                </label>
+                <label class="unit-toggle-option">
+                  <input type="radio" name="ingredientType" value="piece" />
+                  <span>
+                    <strong>Per piece</strong>
+                    <small>Use pcs</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="form-panel form-panel--abc anim-panel anim-panel--delay">
+            <div class="field-row">
+              <div class="field">
+                <label for="total-amount" id="total-amount-label">
+                  Total Weight (Grams)
+                </label>
+                <input
+                  id="total-amount"
+                  name="totalAmount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="1000"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="total-price">Total Price (Pesos)</label>
+                <input
+                  id="total-price"
+                  name="totalPrice"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="50"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="used-amount" id="used-amount-label">
+                  Amount Used (Grams)
+                </label>
+                <input
+                  id="used-amount"
+                  name="usedAmount"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="300"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions anim-panel anim-panel--delay-2">
+            <button type="submit" class="btn-primary">Add Ingredient</button>
+            <button type="button" id="clear-form" class="secondary">
+              Clear Form
+            </button>
+          </div>
+        </form>
+
+        <p id="form-feedback" class="feedback" aria-live="polite"></p>
+
+        <section class="summary anim-summary">
+          <div class="summary-header">
+            <h2>Ingredient Summary</h2>
+            <div class="summary-actions">
+              <button
+                type="button"
+                id="download-pdf"
+                class="secondary"
+                disabled
+                aria-disabled="true"
+              >
+                Download PDF
+              </button>
+              <button type="button" id="reset-all" class="danger">
+                Start Over
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ingredient</th>
+                  <th>Price / unit</th>
+                  <th>Used</th>
+                  <th>Ingredient cost</th>
+                </tr>
+              </thead>
+              <tbody id="ingredient-list">
+                <tr class="empty-row">
+                  <td colspan="4" class="empty-state">
+                    No ingredients added yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="totals">
+            <p id="total-cost">Total recipe cost: ₱0.00</p>
+            <p id="selling-price">Recommended selling price: ₱0.00</p>
+          </div>
+
+          <p id="result-message" class="result-message">
+            Add at least one ingredient to calculate your recipe price.
+          </p>
+        </section>
+
+        <footer class="watermark" aria-label="Powered by tutel system">
+          <img
+            src="watermark-logo.png"
+            alt=""
+            class="watermark-logo"
+            aria-hidden="true"
+          />
+          <span>Powered by tutel system</span>
+        </footer>
+      </section>
+    </main>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
